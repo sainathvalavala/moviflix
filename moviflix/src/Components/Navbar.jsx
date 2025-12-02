@@ -1,7 +1,9 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import { Link, Outlet } from "react-router-dom";
 
 function Navbar() {
+  const totalQuantity = useSelector((state) => state.cart.totalQuantity);
   return (
     <div>
       {/* Navbar */}
@@ -17,6 +19,11 @@ function Navbar() {
           <li>
             <Link className="text-white text-decoration-none" to="/products">
               Products
+            </Link>
+          </li>
+          <li>
+            <Link className="text-white text-decoration-none" to="/cart">
+              Cart 🛒 ({totalQuantity})
             </Link>
           </li>
         </ul>

@@ -8,6 +8,7 @@ import { store } from "./app/store.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Home from "./features/Home/Home.jsx";
 import ProducDetails from "./features/products/ProducDetails.jsx";
+import Cart from "./features/cart/Cart.jsx";
 
 let router = createBrowserRouter([
   {
@@ -26,6 +27,10 @@ let router = createBrowserRouter([
         path: "/products/:id",
         element: <ProducDetails />,
       },
+      {
+        path: "/cart",
+        element: <Cart></Cart>
+      }
     ],
   },
 ]);
