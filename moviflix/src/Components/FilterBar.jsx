@@ -6,7 +6,6 @@ function FilterBar() {
 
   return (
     <div className="d-flex gap-3 p-3 justify-content-center">
-
       {/* Search */}
       <input
         type="text"
@@ -23,8 +22,9 @@ function FilterBar() {
         <option value="all">All</option>
         <option value="beauty">Beauty</option>
         <option value="fragrances">Fragrances</option>
+        <option value="furniture">Furniture</option>
+        <option value="groceries">Groceries</option>
       </select>
-
     </div>
   );
 }
