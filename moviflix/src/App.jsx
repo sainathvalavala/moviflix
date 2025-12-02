@@ -1,9 +1,12 @@
-import React from 'react'
+import React from "react";
+import Products from "./features/products/Products";
+
+import Navbar from "./Components/Navbar";
 
 function App() {
   return (
-    <div>App</div>
-  )
+      <Navbar></Navbar>
+  );
 }
 
-export default App
+export default App;
