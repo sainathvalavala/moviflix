@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import { productsApi } from "../services/productsAp";
+import filterReducer from '../features/filter/filterSlice'
 
 export const store = configureStore({
   reducer: {
+    filter: filterReducer,
     [productsApi.reducerPath]: productsApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
