@@ -9,6 +9,8 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import Home from "./features/Home/Home.jsx";
 import ProducDetails from "./features/products/ProducDetails.jsx";
 import Cart from "./features/cart/Cart.jsx";
+import Gadgets from "./features/gadgets/Gadgets.jsx";
+import Todos from "./features/todos/todos.jsx";
 
 let router = createBrowserRouter([
   {
@@ -20,6 +22,10 @@ let router = createBrowserRouter([
         element: <Home />,
       },
       {
+        path: "/gadgets",
+        element: <Gadgets />,
+      },
+      {
         path: "/products",
         element: <Products />,
       },
@@ -29,8 +35,12 @@ let router = createBrowserRouter([
       },
       {
         path: "/cart",
-        element: <Cart></Cart>
-      }
+        element: <Cart></Cart>,
+      },
+      {
+        path: "/todos",
+        element: <Todos></Todos>,
+      },
     ],
   },
 ]);

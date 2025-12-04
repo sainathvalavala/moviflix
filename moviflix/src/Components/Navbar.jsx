@@ -12,8 +12,13 @@ function Navbar() {
 
         <ul className="d-flex gap-4 list-unstyled m-0">
           <li>
-            <Link className="text-white text-decoration-none" to="/">
-              Home
+            <Link className="text-white text-decoration-none" to="/gadgets">
+              Gadgets
+            </Link>
+          </li>
+          <li>
+            <Link className="text-white text-decoration-none" to="/todos">
+              Todos
             </Link>
           </li>
           <li>
