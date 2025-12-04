@@ -4,13 +4,16 @@ import {
   useDeleteTodoMutation,
   useGetAllTodosQuery,
   useLazyGetAllTodosQuery,
+  useUpdateTodoMutation,
 } from "../../services/todoaApi";
 
 function Todos() {
   var { isLoading, data } = useGetAllTodosQuery();
   let [addNewTdFn] = useAddNewTodoMutation();
+  let [updateTodoFn] = useUpdateTodoMutation();
   let [deleteTodoFn] = useDeleteTodoMutation();
   let [getNewTodosFn] = useLazyGetAllTodosQuery();
+
   let [ntd, setNtd] = useState("");
   return (
     <div>
@@ -37,7 +40,7 @@ function Todos() {
           <ul>
             {data?.map((todo) => {
               return (
-                <li>
+                <li style={{ margin: "5px", fontFamily: "ui-sans-serif" }}>
                   {todo.title}{" "}
                   <button
                     onClick={() => {
@@ -46,6 +49,17 @@ function Todos() {
                   >
                     Delete todo
                   </button>{" "}
+                  <button
+                    onClick={() => {
+                      updateTodoFn({
+                        id: todo.id,
+                        title: prompt(""),
+                      });
+                      getNewTodosFn();
+                    }}
+                  >
+                    Update
+                  </button>
                 </li>
               );
             })}

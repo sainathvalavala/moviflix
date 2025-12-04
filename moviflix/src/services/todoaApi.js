@@ -22,9 +22,22 @@ export const todosApi = createApi({
         method: "DELETE",
       }),
     }),
+    updateTodo: builder.mutation({
+      query: (todo) => ({
+        url: `/${todo.id}`,
+        method: "PUT",
+        body: {title:todo.title},
+      }),
+    }),
   }),
 });
 
 // Export hooks for usage in functional components, which are
 // auto-generated based on the defined endpoints
-export const { useGetAllTodosQuery, useAddNewTodoMutation,useLazyGetAllTodosQuery,useDeleteTodoMutation } = todosApi;
+export const {
+  useGetAllTodosQuery,
+  useAddNewTodoMutation,
+  useLazyGetAllTodosQuery,
+  useDeleteTodoMutation,
+  useUpdateTodoMutation
+} = todosApi;
